@@ -1,0 +1,13 @@
+{
+  "model": "Mistral-Large-3",
+  "backend": "azure",
+  "samples": 2288,
+  "metrics": {
+    "total_samples": 2288,
+    "valid_json_rate": 99.6,
+    "exact_match_replacement": 56.1,
+    "exact_match_sentence": 19.8,
+    "soft_match_replacement": 61.7,
+    "single_verb_rate": 91.7
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "model": "gpt-5.3-chat",
+  "backend": "azure",
+  "samples": 2288,
+  "metrics": {
+    "total_samples": 2288,
+    "valid_json_rate": 99.9,
+    "exact_match_replacement": 70.3,
+    "exact_match_sentence": 50.1,
+    "soft_match_replacement": 75.1,
+    "single_verb_rate": 82.5
+  }
+}

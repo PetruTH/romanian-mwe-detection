@@ -1,0 +1,13 @@
+{
+  "model": "DeepSeek-V3.2",
+  "backend": "azure",
+  "samples": 2288,
+  "metrics": {
+    "total_samples": 2288,
+    "valid_json_rate": 99.8,
+    "exact_match_replacement": 60.1,
+    "exact_match_sentence": 41.3,
+    "soft_match_replacement": 63.9,
+    "single_verb_rate": 97.5
+  }
+}

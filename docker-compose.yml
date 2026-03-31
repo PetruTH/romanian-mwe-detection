@@ -1,0 +1,9 @@
+services:
+  annotation:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      # Persist annotations on the host
+      - ./outputs/annotations:/app/outputs/annotations
+    restart: unless-stopped

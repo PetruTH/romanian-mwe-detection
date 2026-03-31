@@ -1,0 +1,49 @@
+{
+  "vid_0000": {
+    "choice": "variant_1",
+    "timestamp": "2026-03-28T15:51:12"
+  },
+  "vid_0001": {
+    "choice": "original",
+    "timestamp": "2026-03-28T15:51:14"
+  },
+  "vid_0002": {
+    "choice": "original",
+    "timestamp": "2026-03-28T15:51:15"
+  },
+  "vid_0003": {
+    "choice": "original",
+    "timestamp": "2026-03-28T15:58:56"
+  },
+  "vid_0004": {
+    "choice": "variant_1",
+    "timestamp": "2026-03-28T15:58:57",
+    "replacement_text": "speră",
+    "models": [
+      "gpt-4o",
+      "gpt-5.2",
+      "gpt-5.4"
+    ]
+  },
+  "vid_0005": {
+    "choice": "variant_1",
+    "timestamp": "2026-03-28T15:59:00",
+    "replacement_text": "înțeles",
+    "models": [
+      "gpt-4o"
+    ]
+  },
+  "vid_0006": {
+    "choice": "variant_2",
+    "timestamp": "2026-03-28T15:59:02",
+    "replacement_text": "se va desfășura",
+    "models": [
+      "gpt-5.2",
+      "gpt-5.4"
+    ]
+  },
+  "vid_0007": {
+    "choice": "original",
+    "timestamp": "2026-03-28T15:59:57"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "model": "gpt-5.4",
+  "backend": "azure",
+  "samples": 2288,
+  "metrics": {
+    "total_samples": 2288,
+    "valid_json_rate": 99.9,
+    "exact_match_replacement": 82.4,
+    "exact_match_sentence": 62.9,
+    "soft_match_replacement": 85.4,
+    "single_verb_rate": 83.5
+  }
+}

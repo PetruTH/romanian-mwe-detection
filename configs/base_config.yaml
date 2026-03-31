@@ -1,0 +1,79 @@
+# =============================================================================
+# Base Configuration for Romanian MWE Detection
+# =============================================================================
+# Paper: "Romanian Multiword Expression Detection Using Multilingual
+#         Adversarial Training and Lateral Inhibition" (Avram et al., 2023)
+# =============================================================================
+
+# Model settings
+model:
+  # Pretrained transformer model name from HuggingFace
+  # Options: readerbench/RoBERT-base, readerbench/distil-RoBERT-base,
+  #          bert-base-multilingual-cased, xlm-roberta-base
+  name: "xlm-roberta-base"
+  max_seq_length: 256
+  hidden_dropout_prob: 0.1
+
+# Training hyperparameters
+training:
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  adam_epsilon: 1.0e-8
+  max_grad_norm: 1.0
+  warmup_ratio: 0.1
+  batch_size: 16
+  num_epochs: 20
+  seed: 42
+  fp16: false
+  # Label smoothing for cross-entropy loss (reduces overconfidence/overfitting)
+  label_smoothing: 0.0
+
+# Lateral inhibition layer settings (Section 3.3)
+lateral_inhibition:
+  enabled: false
+  # Steepness parameter β for surrogate gradient sigmoid
+  # Higher values approximate the Heaviside step function more closely
+  surrogate_beta: 10.0
+
+# Adversarial training settings (Section 3.4)
+adversarial:
+  enabled: false
+  # λ: gradient reversal scaling factor
+  lambda_adv: 1.0
+  # Number of languages (expanded to cover all PARSEME editions 1.1 + 1.2 + 2.0)
+  num_languages: 24
+  # Whether to anneal λ during training (Ganin et al., 2016 schedule)
+  annealing: true
+  # γ: controls speed of lambda annealing
+  annealing_gamma: 10.0
+
+# Data settings
+data:
+  # Root directory for all PARSEME shared task data
+  data_root: "data/raw/sharedtask-data"
+  # PARSEME editions to combine for training (sentences are deduplicated)
+  # Available: "1.1" (2018), "1.2" (2020), "2.0" (2024)
+  parseme_versions: ["1.1", "1.2", "2.0"]
+  # Edition to use for evaluation splits (dev/test) — kept fixed for consistency
+  eval_version: "1.2"
+  # Backward compatibility: single-version data directory
+  # Used as fallback when parseme_versions is not set
+  data_dir: "data/raw/sharedtask-data/1.2"
+  # Languages to include in training
+  # All PARSEME 1.2: [EU, ZH, FR, DE, HE, HI, GA, IT, EL, PL, PT, RO, SV, TR]
+  languages:
+    - "RO"
+  # Normalize Romanian ş/ţ (cedilla) to ș/ț (comma-below)
+  romanian_diacritics_normalization: true
+
+# Evaluation settings
+evaluation:
+  eval_during_training: true
+  # Primary metric: unseen MWE F1 (main PARSEME 1.2 metric)
+  metric_for_best_model: "unseen_mwe_f1"
+
+# Logging settings
+logging:
+  output_dir: "outputs"
+  logging_steps: 100
+  save_total_limit: 3

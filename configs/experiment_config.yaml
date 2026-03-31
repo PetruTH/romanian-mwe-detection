@@ -1,0 +1,333 @@
+# =============================================================================
+# Experiment Configurations
+# =============================================================================
+# Each experiment overrides specific values from base_config.yaml
+#
+# Original experiments (Tables 1 & 2) use PARSEME 1.2 only.
+# New "*_allversions" experiments combine PARSEME 1.1 + 1.2 + 2.0 for
+# Romanian, maximizing training data.
+# =============================================================================
+
+experiments:
+
+  # =========================================================================
+  # TABLE 1: Monolingual Training (Romanian only, PARSEME 1.2)
+  # =========================================================================
+
+  # RoBERT (monolingual Romanian BERT) — Best overall monolingual model
+  # Paper results: Global F1=92.21%, Unseen F1=60.56%
+  monolingual_robert:
+    model:
+      name: "readerbench/RoBERT-base"
+    data:
+      languages: ["RO"]
+      parseme_versions: ["1.1", "1.2", "2.0"]
+    lateral_inhibition:
+      enabled: false
+    adversarial:
+      enabled: false
+    training:
+      num_epochs: 10
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/monolingual_robert"
+
+  # Distil-RoBERT (distilled Romanian BERT)
+  # Paper results: Global F1=88.96%, Unseen F1=49.65%
+  monolingual_distil_robert:
+    model:
+      name: "readerbench/distil-RoBERT-base"
+    data:
+      languages: ["RO"]
+      parseme_versions: ["1.2"]
+    lateral_inhibition:
+      enabled: false
+    adversarial:
+      enabled: false
+    training:
+      num_epochs: 20
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/monolingual_distil_robert"
+
+  # M-BERT (multilingual BERT, trained monolingually on Romanian)
+  # Paper results: Global F1=90.25%, Unseen F1=48.86%
+  monolingual_mbert:
+    model:
+      name: "bert-base-multilingual-cased"
+    data:
+      languages: ["RO"]
+      parseme_versions: ["1.2"]
+    lateral_inhibition:
+      enabled: false
+    adversarial:
+      enabled: false
+    training:
+      num_epochs: 20
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/monolingual_mbert"
+
+  # XLM-RoBERTa (cross-lingual RoBERTa, trained monolingually on Romanian)
+  # Paper results: Global F1=91.09%, Unseen F1=56.61%
+  monolingual_xlmr:
+    model:
+      name: "xlm-roberta-base"
+    data:
+      languages: ["RO"]
+      parseme_versions: ["1.2"]
+    lateral_inhibition:
+      enabled: false
+    adversarial:
+      enabled: false
+    training:
+      num_epochs: 20
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/monolingual_xlmr"
+
+  # =========================================================================
+  # TABLE 2: Multilingual Training (all 14 PARSEME 1.2 languages)
+  # =========================================================================
+
+  # M-BERT multilingual baseline
+  # Paper results: Global F1=89.88%, Unseen F1=48.99%
+  multilingual_mbert:
+    model:
+      name: "bert-base-multilingual-cased"
+    data:
+      languages: ["EU", "ZH", "FR", "DE", "HE", "HI", "GA", "IT", "EL", "PL", "PT", "RO", "SV", "TR"]
+      parseme_versions: ["1.2"]
+    lateral_inhibition:
+      enabled: false
+    adversarial:
+      enabled: false
+    training:
+      num_epochs: 20
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/multilingual_mbert"
+
+  # M-BERT + Lateral Inhibition
+  # Paper results: Global F1=89.81%, Unseen F1=45.10%
+  multilingual_mbert_li:
+    model:
+      name: "bert-base-multilingual-cased"
+    data:
+      languages: ["EU", "ZH", "FR", "DE", "HE", "HI", "GA", "IT", "EL", "PL", "PT", "RO", "SV", "TR"]
+      parseme_versions: ["1.2"]
+    lateral_inhibition:
+      enabled: true
+      surrogate_beta: 10.0
+    adversarial:
+      enabled: false
+    training:
+      num_epochs: 20
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/multilingual_mbert_li"
+
+  # M-BERT + Adversarial Training
+  # Paper results: Global F1=89.63%, Unseen F1=50.85%
+  multilingual_mbert_adv:
+    model:
+      name: "bert-base-multilingual-cased"
+    data:
+      languages: ["EU", "ZH", "FR", "DE", "HE", "HI", "GA", "IT", "EL", "PL", "PT", "RO", "SV", "TR"]
+      parseme_versions: ["1.2"]
+    lateral_inhibition:
+      enabled: false
+    adversarial:
+      enabled: true
+      lambda_adv: 1.0
+      annealing: true
+      num_languages: 14
+    training:
+      num_epochs: 20
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/multilingual_mbert_adv"
+
+  # M-BERT + Lateral Inhibition + Adversarial Training
+  # Paper results: Global F1=89.36%, Unseen F1=47.74%
+  multilingual_mbert_li_adv:
+    model:
+      name: "bert-base-multilingual-cased"
+    data:
+      languages: ["EU", "ZH", "FR", "DE", "HE", "HI", "GA", "IT", "EL", "PL", "PT", "RO", "SV", "TR"]
+      parseme_versions: ["1.2"]
+    lateral_inhibition:
+      enabled: true
+      surrogate_beta: 10.0
+    adversarial:
+      enabled: true
+      lambda_adv: 1.0
+      annealing: true
+      num_languages: 14
+    training:
+      num_epochs: 20
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/multilingual_mbert_li_adv"
+
+  # XLM-RoBERTa multilingual baseline
+  # Paper results: Global F1=91.87%, Unseen F1=58.16%
+  multilingual_xlmr:
+    model:
+      name: "xlm-roberta-base"
+    data:
+      languages: ["EU", "ZH", "FR", "DE", "HE", "HI", "GA", "IT", "EL", "PL", "PT", "RO", "SV", "TR"]
+      parseme_versions: ["1.2"]
+    lateral_inhibition:
+      enabled: false
+    adversarial:
+      enabled: false
+    training:
+      num_epochs: 20
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/multilingual_xlmr"
+
+  # XLM-RoBERTa + Lateral Inhibition
+  # Paper results: Global F1=91.02%, Unseen F1=56.28%
+  multilingual_xlmr_li:
+    model:
+      name: "xlm-roberta-base"
+    data:
+      languages: ["EU", "ZH", "FR", "DE", "HE", "HI", "GA", "IT", "EL", "PL", "PT", "RO", "SV", "TR"]
+      parseme_versions: ["1.2"]
+    lateral_inhibition:
+      enabled: true
+      surrogate_beta: 10.0
+    adversarial:
+      enabled: false
+    training:
+      num_epochs: 20
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/multilingual_xlmr_li"
+
+  # XLM-RoBERTa + Adversarial Training
+  # Paper results: Global F1=91.12%, Unseen F1=59.09%
+  multilingual_xlmr_adv:
+    model:
+      name: "xlm-roberta-base"
+    data:
+      languages: ["EU", "ZH", "FR", "DE", "HE", "HI", "GA", "IT", "EL", "PL", "PT", "RO", "SV", "TR"]
+      parseme_versions: ["1.2"]
+    lateral_inhibition:
+      enabled: false
+    adversarial:
+      enabled: true
+      lambda_adv: 1.0
+      annealing: true
+      num_languages: 14
+    training:
+      num_epochs: 20
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/multilingual_xlmr_adv"
+
+  # XLM-RoBERTa + Adversarial Training + Lateral Inhibition (BEST MULTILINGUAL)
+  # Paper results: Global F1=91.53%, Unseen F1=59.36%
+  # This is the main result — ~2.7% improvement over monolingual XLM-R on unseen MWEs
+  multilingual_xlmr_adv_li:
+    model:
+      name: "xlm-roberta-base"
+    data:
+      languages: ["EU", "ZH", "FR", "DE", "HE", "HI", "GA", "IT", "EL", "PL", "PT", "RO", "SV", "TR"]
+      parseme_versions: ["1.2"]
+    lateral_inhibition:
+      enabled: true
+      surrogate_beta: 10.0
+    adversarial:
+      enabled: true
+      lambda_adv: 1.0
+      annealing: true
+      num_languages: 14
+    training:
+      num_epochs: 20
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/multilingual_xlmr_adv_li"
+
+  # =========================================================================
+  # NEW: All-versions experiments (PARSEME 1.1 + 1.2 + 2.0 combined)
+  # =========================================================================
+  # These experiments use all available Romanian data from all three PARSEME
+  # editions, with automatic deduplication of overlapping sentences.
+  # Evaluation uses PARSEME 1.2 dev/test for comparability.
+
+  # RoBERT monolingual, all versions
+  monolingual_robert_allversions:
+    model:
+      name: "readerbench/RoBERT-base"
+    data:
+      languages: ["RO"]
+      parseme_versions: ["1.1", "1.2", "2.0"]
+      eval_version: "1.2"
+    lateral_inhibition:
+      enabled: false
+    adversarial:
+      enabled: false
+    training:
+      num_epochs: 20
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/monolingual_robert_allversions"
+
+  # XLM-R monolingual, all versions
+  monolingual_xlmr_allversions:
+    model:
+      name: "xlm-roberta-base"
+    data:
+      languages: ["RO"]
+      parseme_versions: ["1.1", "1.2", "2.0"]
+      eval_version: "1.2"
+    lateral_inhibition:
+      enabled: false
+    adversarial:
+      enabled: false
+    training:
+      num_epochs: 20
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/monolingual_xlmr_allversions"
+
+  # XLM-R multilingual + Adversarial + LI, all versions for RO
+  # Uses all PARSEME 1.2 languages PLUS extra RO data from 1.1 and 2.0
+  multilingual_xlmr_adv_li_allversions:
+    model:
+      name: "xlm-roberta-base"
+    data:
+      languages: ["EU", "ZH", "FR", "DE", "HE", "HI", "GA", "IT", "EL", "PL", "PT", "RO", "SV", "TR"]
+      parseme_versions: ["1.1", "1.2", "2.0"]
+      eval_version: "1.2"
+    lateral_inhibition:
+      enabled: true
+      surrogate_beta: 10.0
+    adversarial:
+      enabled: true
+      lambda_adv: 1.0
+      annealing: true
+      num_languages: 24
+    training:
+      num_epochs: 20
+      batch_size: 16
+      learning_rate: 2.0e-5
+    logging:
+      output_dir: "outputs/multilingual_xlmr_adv_li_allversions"

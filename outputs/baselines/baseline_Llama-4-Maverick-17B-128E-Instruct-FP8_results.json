@@ -1,0 +1,13 @@
+{
+  "model": "Llama-4-Maverick-17B-128E-Instruct-FP8",
+  "backend": "azure",
+  "samples": 2288,
+  "metrics": {
+    "total_samples": 2288,
+    "valid_json_rate": 99.5,
+    "exact_match_replacement": 58.0,
+    "exact_match_sentence": 36.0,
+    "soft_match_replacement": 62.8,
+    "single_verb_rate": 92.9
+  }
+}

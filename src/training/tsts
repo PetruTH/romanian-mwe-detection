@@ -1,0 +1,37 @@
+[
+    {
+        "Question": "Select resource group for the disk you are trying to create",
+        "ControlId": "resourceGroup",
+        "OrderId": "1",
+        "Answer": "/subscriptions/f532ac96-5696-486b-9f34-d239494d2748/resourceGroups/Ja-Jio-Int-Agenticai-Prod-app-RG",
+        "AnswerValue": "/subscriptions/f532ac96-5696-486b-9f34-d239494d2748/resourceGroups/Ja-Jio-Int-Agenticai-Prod-app-RG"
+    },
+    {
+        "Question": "How are you initiating the disk creation process?",
+        "ControlId": "disk_creation",
+        "OrderId": "2",
+        "Answer": "Azure Portal",
+        "AnswerValue": "Azure Portal"
+    },
+    {
+        "Question": "What type of disk are you attempting to create?",
+        "ControlId": "disk_type",
+        "OrderId": "3",
+        "Answer": "Premium SSDv2",
+        "AnswerValue": "Premium SSDv2"
+    },
+    {
+        "Question": "Description",
+        "ControlId": "problem_description",
+        "OrderId": "4",
+        "Answer": "Cannot create premium SSDv2",
+        "AnswerValue": "Cannot create premium SSDv2"
+    },
+    {
+        "Question": "When did the problem start?",
+        "ControlId": "problem_start_time",
+        "OrderId": "5",
+        "Answer": "2026-02-17T07:28:16+00:00",
+        "AnswerValue": "2026-02-17T07:28:16+00:00"
+    }
+]

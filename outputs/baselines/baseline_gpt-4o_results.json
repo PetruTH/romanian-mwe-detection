@@ -1,0 +1,13 @@
+{
+  "model": "gpt-4o",
+  "backend": "azure",
+  "samples": 2288,
+  "metrics": {
+    "total_samples": 2288,
+    "valid_json_rate": 100.0,
+    "exact_match_replacement": 77.9,
+    "exact_match_sentence": 58.0,
+    "soft_match_replacement": 81.2,
+    "single_verb_rate": 98.5
+  }
+}
